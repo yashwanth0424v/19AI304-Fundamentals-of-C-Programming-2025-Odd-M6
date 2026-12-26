@@ -33,7 +33,42 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+
+// Function with a parameter and without a return value
+// Uses static local variables to retain values across calls
+void updateTotal(int value) {
+    static int callCount = 0;   // Initialized only once
+    static int runningSum = 0;  // Retains its value between calls
+
+    callCount++;
+    runningSum += value;
+
+    printf("Call %d: Added %d | Running Total = %d\n", callCount, value, runningSum);
+}
+
+int main() {
+    int n, num;
+
+    printf("How many numbers do you want to add? ");
+    scanf("%d", &n);
+
+    for (int i = 0; i < n; i++) {
+        printf("Enter number %d: ", i + 1);
+        scanf("%d", &num);
+        updateTotal(num);
+    }
+
+    return 0;
+}
 # Output:
+How many numbers do you want to add? 3
+Enter number 1: 10
+Call 1: Added 10 | Running Total = 10
+Enter number 2: 25
+Call 2: Added 25 | Running Total = 35
+Enter number 3: 15
+Call 3: Added 15 | Running Total = 50
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -79,7 +114,90 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+// Arithmetic function declarations
+int add(int a, int b);
+int subtract(int a, int b);
+int multiply(int a, int b);
+int divide(int a, int b);
+
+int main() {
+    int num1, num2, choice;
+
+    // Declare a function pointer matching the signature: int func(int, int)
+    int (*operation)(int, int) = NULL;
+
+    // Display menu
+    printf("Arithmetic Operations Menu:\n");
+    printf("1. Add\n");
+    printf("2. Subtract\n");
+    printf("3. Multiply\n");
+    printf("4. Divide\n");
+    printf("Enter your choice (1-4): ");
+    scanf("%d", &choice);
+
+    // Assign the appropriate function address to the function pointer
+    switch (choice) {
+        case 1:
+            operation = add;
+            break;
+        case 2:
+            operation = subtract;
+            break;
+        case 3:
+            operation = multiply;
+            break;
+        case 4:
+            operation = divide;
+            break;
+        default:
+            printf("Invalid choice. Please enter a number between 1 and 4.\n");
+            return 1;
+    }
+
+    // Input two integers
+    printf("Enter two integers: ");
+    scanf("%d %d", &num1, &num2);
+
+    // Guard against division by zero
+    if (choice == 4 && num2 == 0) {
+        printf("Error: Division by zero is not allowed.\n");
+        return 1;
+    }
+
+    // Call the selected function using the function pointer
+    int result = operation(num1, num2);
+    printf("Result: %d\n", result);
+
+    return 0;
+}
+
+// Function definitions
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+
+int multiply(int a, int b) {
+    return a * b;
+}
+
+int divide(int a, int b) {
+    return a / b;
+}
 # Output:
+Arithmetic Operations Menu:
+1. Add
+2. Subtract
+3. Multiply
+4. Divide
+Enter your choice (1-4): 3
+Enter two integers: 8 6
+Result: 48
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -123,7 +241,84 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_EMP 100
+
+// Structure definition for an employee
+struct Employee {
+    int empNo;
+    char name[50];
+    double salary;
+};
+
+int main() {
+    struct Employee emp[MAX_EMP];
+    int n;
+
+    // Input number of employees
+    printf("Enter the number of employees: ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > MAX_EMP) {
+        printf("Please enter a valid number of employees (1-%d).\n", MAX_EMP);
+        return 1;
+    }
+
+    // Read details for each employee
+    for (int i = 0; i < n; i++) {
+        printf("\nEnter details for Employee %d:\n", i + 1);
+        printf("Employee Number: ");
+        scanf("%d", &emp[i].empNo);
+
+        printf("Name: ");
+        scanf(" %49[^\n]", emp[i].name);  // Reads full name including spaces
+
+        printf("Salary: ");
+        scanf("%lf", &emp[i].salary);
+    }
+
+    // Find the highest salary
+    double maxSalary = emp[0].salary;
+    for (int i = 1; i < n; i++) {
+        if (emp[i].salary > maxSalary) {
+            maxSalary = emp[i].salary;
+        }
+    }
+
+    // Display all employee(s) who have the highest salary
+    printf("\n--- Employee(s) with the Highest Salary (%.2lf) ---\n", maxSalary);
+    for (int i = 0; i < n; i++) {
+        if (emp[i].salary == maxSalary) {
+            printf("Employee Number: %d | Name: %s | Salary: %.2lf\n",
+                   emp[i].empNo, emp[i].name, emp[i].salary);
+        }
+    }
+
+    return 0;
+}
 # Output:
+Enter the number of employees: 3
+
+Enter details for Employee 1:
+Employee Number: 101
+Name: Arun Kumar
+Salary: 55000
+
+Enter details for Employee 2:
+Employee Number: 102
+Name: Priya Nair
+Salary: 72000
+
+Enter details for Employee 3:
+Employee Number: 103
+Name: Karthik Raj
+Salary: 72000
+
+--- Employee(s) with the Highest Salary (72000.00) ---
+Employee Number: 102 | Name: Priya Nair | Salary: 72000.00
+Employee Number: 103 | Name: Karthik Raj | Salary: 72000.00
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -166,7 +361,90 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+#include <stdio.h>
+
+// Structure to store a date
+struct Date {
+    int day;
+    int month;
+    int year;
+};
+
+// Function to check if a given year is a leap year
+int isLeapYear(int year) {
+    return (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0);
+}
+
+// Function to get the number of days in a specific month and year
+int daysInMonth(int month, int year) {
+    switch (month) {
+        case 1: case 3: case 5: case 7:
+        case 8: case 10: case 12:
+            return 31;
+        case 4: case 6: case 9: case 11:
+            return 30;
+        case 2:
+            return isLeapYear(year) ? 29 : 28;
+        default:
+            return 0;
+    }
+}
+
+// Function to calculate age by passing structures by reference (pointers)
+void calculateAge(const struct Date *current, const struct Date *birth, struct Date *age) {
+    int cDay = current->day;
+    int cMonth = current->month;
+    int cYear = current->year;
+
+    // Borrow days from the previous month if birth day > current day
+    if (birth->day > cDay) {
+        int prevMonth = cMonth - 1;
+        int prevYear = cYear;
+        if (prevMonth == 0) {
+            prevMonth = 12;
+            prevYear--;
+        }
+        cDay += daysInMonth(prevMonth, prevYear);
+        cMonth--;
+    }
+
+    // Borrow months from the previous year if birth month > current month
+    if (birth->month > cMonth) {
+        cMonth += 12;
+        cYear--;
+    }
+
+    // Store the calculated age in the structure pointed to by 'age'
+    age->day = cDay - birth->day;
+    age->month = cMonth - birth->month;
+    age->year = cYear - birth->year;
+}
+
+int main() {
+    struct Date current, birth, age;
+
+    // Input current date
+    printf("Enter current date (DD MM YYYY): ");
+    scanf("%d %d %d", &current.day, &current.month, &current.year);
+
+    // Input birth date
+    printf("Enter birth date (DD MM YYYY): ");
+    scanf("%d %d %d", &birth.day, &birth.month, &birth.year);
+
+    // Pass structures by reference using the address-of (&) operator
+    calculateAge(&current, &birth, &age);
+
+    // Display the result
+    printf("\nPresent Age: %d years, %d months, and %d days\n",
+           age.year, age.month, age.day);
+
+    return 0;
+}
 # Output:
+Enter current date (DD MM YYYY): 26 12 2026
+Enter birth date (DD MM YYYY): 15 08 2004
+
+Present Age: 22 years, 4 months, and 11 days
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -202,7 +480,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+// Define a union that shares the same memory location for an int and a char
+union Data {
+    int num;
+    char ch;
+};
+
+int main() {
+    union Data d;
+    union Data *ptr = &d;  // Pointer to the union
+
+    // Input an integer value using the union pointer
+    printf("Enter an integer value (e.g., 65 for 'A'): ");
+    scanf("%d", &ptr->num);
+
+    // Display the stored value in both integer and character formats
+    printf("\nInteger format: %d\n", ptr->num);
+    printf("Character format: %c\n", ptr->ch);
+
+    return 0;
+}
 # Output:
+Enter an integer value (e.g., 65 for 'A'): 65
+
+Integer format: 65
+Character format: A
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
